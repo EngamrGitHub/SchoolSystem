@@ -1,0 +1,128 @@
+<div class="dashboard-wrapper page-transition">
+  <div class="dashboard-header">
+    <div>
+      <h1>{{ 'DASHBOARD.TITLE' | translate }}</h1>
+      <p class="subtitle">{{ 'DASHBOARD.SUBTITLE' | translate }}</p>
+    </div>
+    <button class="btn-primary hover-scale">{{ 'DASHBOARD.DOWNLOAD_REPORT' | translate }}</button>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card glass-card hover-scale">
+      <div class="stat-icon gradient-bg">👨‍🎓</div>
+      <div class="stat-details">
+        <h3>{{ 'DASHBOARD.TOTAL_STUDENTS' | translate }}</h3>
+        <p class="stat-number">{{ stats.totalStudents | number }}</p>
+        <span class="stat-change positive">+12% from last month</span>
+      </div>
+    </div>
+    <div class="stat-card glass-card hover-scale">
+      <div class="stat-icon gradient-bg" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">👨‍🏫
+      </div>
+      <div class="stat-details">
+        <h3>{{ 'DASHBOARD.TOTAL_TEACHERS' | translate }}</h3>
+        <p class="stat-number">{{ stats.totalTeachers | number }}</p>
+        <span class="stat-change positive">+2% from last month</span>
+      </div>
+    </div>
+    <div class="stat-card glass-card hover-scale">
+      <div class="stat-icon gradient-bg" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">🏫</div>
+      <div class="stat-details">
+        <h3>{{ 'DASHBOARD.ACTIVE_CLASSES' | translate }}</h3>
+        <p class="stat-number">{{ stats.activeClasses | number }}</p>
+        <span class="stat-change neutral">Same as last month</span>
+      </div>
+    </div>
+    <div class="stat-card glass-card hover-scale">
+      <div class="stat-icon gradient-bg" style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);">📄</div>
+      <div class="stat-details">
+        <h3>{{ 'DASHBOARD.REPORTS_GENERATED' | translate }}</h3>
+        <p class="stat-number">{{ stats.reportsGenerated | number }}</p>
+        <span class="stat-change positive">+54% from last month</span>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin: 2rem 0 1rem; color: var(--text-color); text-align: center; font-size: 2rem;">🚀 لوحة التحكم الرئيسية</h2>
+  <div class="quick-access-grid">
+    <a routerLink="/students" class="quick-card glass-card hover-scale">
+      <div class="quick-icon" style="background: rgba(99, 102, 241, 0.1); color: #6366f1;">👨‍🎓</div>
+      <span>{{ 'SIDEBAR.STUDENTS' | translate }}</span>
+    </a>
+    <a routerLink="/parents" class="quick-card glass-card hover-scale">
+      <div class="quick-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">👪</div>
+      <span>{{ 'PARENTS.TITLE' | translate }}</span>
+    </a>
+    <a routerLink="/teachers" class="quick-card glass-card hover-scale">
+      <div class="quick-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">👨‍🏫</div>
+      <span>{{ 'SIDEBAR.TEACHERS' | translate }}</span>
+    </a>
+    <a routerLink="/classes" class="quick-card glass-card hover-scale">
+      <div class="quick-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">🏫</div>
+      <span>{{ 'SIDEBAR.CLASSES' | translate }}</span>
+    </a>
+    <a routerLink="/stages" class="quick-card glass-card hover-scale">
+      <div class="quick-icon" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">📈</div>
+      <span>{{ 'SIDEBAR.STAGES' | translate }}</span>
+    </a>
+    <a routerLink="/reports/committees" class="quick-card glass-card hover-scale">
+      <div class="quick-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;">📝</div>
+      <span>{{ 'SIDEBAR.EXAM_COMMITTEES' | translate }}</span>
+    </a>
+    <a routerLink="/activities/new" class="quick-card glass-card hover-scale">
+      <div class="quick-icon" style="background: rgba(236, 72, 153, 0.1); color: #ec4899;">🏆</div>
+      <span>{{ 'SIDEBAR.ACTIVITIES' | translate }}</span>
+    </a>
+    <a routerLink="/reports" class="quick-card glass-card hover-scale">
+      <div class="quick-icon" style="background: rgba(107, 114, 128, 0.1); color: #6b7280;">📄</div>
+      <span>{{ 'SIDEBAR.REPORTS' | translate }}</span>
+    </a>
+    <a routerLink="/academic-years" class="quick-card glass-card hover-scale">
+      <div class="quick-icon" style="background: rgba(249, 115, 22, 0.1); color: #f97316;">📅</div>
+      <span>العام الدراسي</span>
+    </a>
+    <a routerLink="/sections" class="quick-card glass-card hover-scale">
+      <div class="quick-icon" style="background: rgba(34, 197, 94, 0.1); color: #22c55e;">🏛️</div>
+      <span>القاعات الدراسية</span>
+    </a>
+    <a routerLink="/settings" class="quick-card glass-card hover-scale">
+      <div class="quick-icon" style="background: rgba(100, 116, 139, 0.1); color: #64748b;">⚙️</div>
+      <span>{{ 'SIDEBAR.SETTINGS' | translate }}</span>
+    </a>
+  </div>
+
+  <div class="dashboard-content">
+    <div class="chart-section glass-card">
+      <h2>{{ 'DASHBOARD.ATTENDANCE_OVERVIEW' | translate }}</h2>
+      <div class="placeholder-chart flex-center">
+        <p class="text-muted">{{ 'DASHBOARD.CHART_PLACEHOLDER' | translate }}</p>
+      </div>
+    </div>
+    <div class="recent-activity glass-card">
+      <h2>{{ 'DASHBOARD.RECENT_ACTIVITY' | translate }}</h2>
+      <ul class="activity-list">
+        <li class="activity-item">
+          <div class="activity-icon">📝</div>
+          <div class="activity-text">
+            <p><strong>Ahmed Ali</strong> was registered to <strong>Class 3A</strong></p>
+            <span>2 hours ago</span>
+          </div>
+        </li>
+        <li class="activity-item">
+          <div class="activity-icon">📄</div>
+          <div class="activity-text">
+            <p><strong>Midterm Reports</strong> were generated by Admin</p>
+            <span>5 hours ago</span>
+          </div>
+        </li>
+        <li class="activity-item">
+          <div class="activity-icon">👨‍🏫</div>
+          <div class="activity-text">
+            <p><strong>Mr. Hassan</strong> updated grades for Mathematics</p>
+            <span>Yesterday</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'REPORTS.SEAT_NUMBERS.TITLE' | translate }}</h1>
+    <p class="subtitle">{{ 'REPORTS.SEAT_NUMBERS.SUBTITLE' | translate }}</p>
+  </div>
+  <div class="header-actions">
+    <a [href]="getSlipsPdfUrl()" target="_blank" class="btn-primary hover-scale">
+      <span class="icon">🎟️</span> طباعة كروت الجلوس
+    </a>
+    <button class="btn-primary hover-scale" (click)="downloadPdf()" [disabled]="isDownloading">
+      <span class="icon">📥</span> {{ isDownloading ? ('REPORTS.DOWNLOADING' | translate) : ('REPORTS.DOWNLOAD_PDF' | translate) }}
+    </button>
+  </div>
+</div>
+
+<div class="seat-numbers-grid">
+  <div class="glass-card seat-card hover-scale" *ngFor="let s of seatNumbers">
+    <div class="seat-header gradient-bg">
+      <h3>{{ s.studentName }}</h3>
+    </div>
+    <div class="seat-body">
+      <div class="info-row">
+        <span class="label">{{ 'REPORTS.SEAT_NUMBERS.GRADE' | translate }}:</span>
+        <span class="value">{{ s.grade }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">{{ 'REPORTS.SEAT_NUMBERS.NUMBER' | translate }}:</span>
+        <span class="value highlighted">{{ s.seatNumber }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">{{ 'REPORTS.SEAT_NUMBERS.COMMITTEE' | translate }}:</span>
+        <span class="value">{{ s.committee }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="seatNumbers.length === 0" class="flex-center py-5 text-muted glass-card">
+  {{ 'REPORTS.NO_DATA' | translate }}
+</div>

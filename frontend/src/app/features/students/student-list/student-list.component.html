@@ -1,0 +1,48 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'STUDENTS.TITLE' | translate }}</h1>
+    <p class="subtitle">{{ 'STUDENTS.SUBTITLE' | translate }}</p>
+  </div>
+  <div class="flex-actions">
+    <button class="btn-secondary hover-scale" routerLink="/dashboard">
+      <span class="icon">🏠</span> الرئيسية
+    </button>
+    <button class="btn-primary hover-scale" routerLink="/students/new">
+      <span class="icon">➕</span> {{ 'STUDENTS.ADD_STUDENT' | translate }}
+    </button>
+  </div>
+</div>
+
+<div class="glass-card table-container">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>{{ 'STUDENTS.TABLE.ID' | translate }}</th>
+        <th>{{ 'STUDENTS.TABLE.NAME' | translate }}</th>
+        <th>{{ 'STUDENTS.TABLE.NATIONAL_ID' | translate }}</th>
+        <th>{{ 'STUDENTS.TABLE.PHONE' | translate }}</th>
+        <th>{{ 'STUDENTS.TABLE.PARENT' | translate }}</th>
+        <th>{{ 'STUDENTS.TABLE.ACTIONS' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of students" class="hover-scale-subtle">
+        <td>#{{ student.id }}</td>
+        <td class="font-medium">{{ student.name }}</td>
+        <td>{{ student.nationalId }}</td>
+        <td>{{ student.phone }}</td>
+        <td>{{ student.parentName || 'N/A' }}</td>
+        <td class="actions-cell">
+          <a [href]="getCertificateUrl(student.id)" target="_blank" class="action-btn download" title="Download Certificate">📜</a>
+          <button class="action-btn edit" [routerLink]="['/students/edit', student.id]" title="Edit">✏️</button>
+          <button class="action-btn delete" (click)="deleteStudent(student.id)" title="Delete">🗑️</button>
+        </td>
+      </tr>
+      <tr *ngIf="students.length === 0">
+        <td colspan="6" class="text-center py-4 text-muted">
+          {{ 'STUDENTS.NO_STUDENTS' | translate }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

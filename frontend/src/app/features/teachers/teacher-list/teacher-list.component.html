@@ -1,0 +1,42 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'TEACHERS.TITLE' | translate }}</h1>
+    <p class="subtitle">{{ 'TEACHERS.SUBTITLE' | translate }}</p>
+  </div>
+  <button class="btn-primary hover-scale" routerLink="/teachers/new">
+    <span class="icon">➕</span> {{ 'TEACHERS.ADD' | translate }}
+  </button>
+</div>
+
+<div class="glass-card table-container">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>{{ 'STUDENTS.TABLE.ID' | translate }}</th>
+        <th>{{ 'TEACHERS.TABLE.NAME' | translate }}</th>
+        <th>{{ 'TEACHERS.TABLE.SUBJECT' | translate }}</th>
+        <th>{{ 'TEACHERS.TABLE.PHONE' | translate }}</th>
+        <th>{{ 'TEACHERS.TABLE.EMAIL' | translate }}</th>
+        <th>{{ 'COMMON.ACTIONS' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let teacher of teachers" class="hover-scale-subtle">
+        <td>#{{ teacher.id }}</td>
+        <td class="font-medium">{{ teacher.fullName }}</td>
+        <td>{{ teacher.specialization }}</td>
+        <td>{{ teacher.phone }}</td>
+        <td>{{ teacher.email || 'N/A' }}</td>
+        <td class="actions-cell">
+          <button class="action-btn edit" [routerLink]="['/teachers/edit', teacher.id]" title="Edit">✏️</button>
+          <button class="action-btn delete" (click)="deleteTeacher(teacher.id)" title="Delete">🗑️</button>
+        </td>
+      </tr>
+      <tr *ngIf="teachers.length === 0">
+        <td colspan="6" class="text-center py-4 text-muted">
+          {{ 'REPORTS.NO_DATA' | translate }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

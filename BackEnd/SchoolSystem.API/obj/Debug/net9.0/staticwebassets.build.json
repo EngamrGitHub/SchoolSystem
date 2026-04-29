@@ -1,0 +1,20 @@
+{
+  "Version": 1,
+  "Hash": "n2ERgoa+KFU46ydisW/InnWYk1Q+FRJIHZiMKmrP8ss=",
+  "Source": "SchoolSystem.API",
+  "BasePath": "_content/SchoolSystem.API",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "SchoolSystem.API\\wwwroot",
+      "Source": "SchoolSystem.API",
+      "ContentRoot": "C:\\Users\\lenovo\\.gemini\\antigravity\\scratch\\SchoolSystem\\BackEnd\\SchoolSystem.API\\wwwroot\\",
+      "BasePath": "_content/SchoolSystem.API",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [],
+  "Endpoints": []
+}

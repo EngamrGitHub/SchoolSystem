@@ -1,0 +1,49 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'PARENTS.TITLE' | translate }}</h1>
+    <p class="subtitle">{{ 'PARENTS.SUBTITLE' | translate }}</p>
+  </div>
+  <button class="btn-primary hover-scale" routerLink="/parents/new">
+    <span class="icon">➕</span> {{ 'PARENTS.ADD' | translate }}
+  </button>
+</div>
+
+<div class="glass-card table-container">
+  <div class="table-toolbar">
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="form-control" [placeholder]="'COMMON.SEARCH' | translate">
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>{{ 'PARENTS.TABLE.NAME' | translate }}</th>
+          <th>{{ 'PARENTS.TABLE.PHONE' | translate }}</th>
+          <th>{{ 'PARENTS.TABLE.JOB' | translate }}</th>
+          <th>{{ 'PARENTS.TABLE.NATIONAL_ID' | translate }}</th>
+          <th>{{ 'COMMON.ACTIONS' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let parent of parents" class="hover-scale-subtle">
+          <td class="font-medium">{{ parent.fullName }}</td>
+          <td>{{ parent.phone }}</td>
+          <td>{{ parent.job }}</td>
+          <td>{{ parent.nationalId }}</td>
+          <td class="actions-cell">
+            <button class="action-btn edit" [routerLink]="['/parents/edit', parent.id]" title="Edit">✏️</button>
+            <button class="action-btn delete" (click)="deleteParent(parent.id)" title="Delete">🗑️</button>
+          </td>
+        </tr>
+        <tr *ngIf="parents.length === 0">
+          <td colspan="5" class="text-center py-4 text-muted">
+            {{ 'REPORTS.NO_DATA' | translate }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

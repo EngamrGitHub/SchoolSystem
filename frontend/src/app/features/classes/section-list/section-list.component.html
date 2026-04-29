@@ -1,0 +1,57 @@
+<div class="page-header">
+  <div>
+    <h1>إدارة الفصول والقاعات</h1>
+    <p class="subtitle">توزيع الطلاب على القاعات الدراسية</p>
+  </div>
+</div>
+
+<div class="glass-card form-container" style="margin-bottom: 2rem;">
+  <h3>إضافة فصل (قاعة) جديد</h3>
+  <form [formGroup]="sectionForm" (ngSubmit)="addSection()" class="inline-form">
+    <div class="form-grid-3">
+      <div class="form-group">
+        <label>اسم الفصل (مثال: فصل 1/أ)</label>
+        <input type="text" formControlName="sectionName" class="form-control">
+      </div>
+      <div class="form-group">
+        <label>الصف الدراسي</label>
+        <select formControlName="classId" class="form-control">
+          <option [value]="null">اختر الصف</option>
+          <option *ngFor="let cls of classes" [value]="cls.id">{{ cls.className }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>السعة (طلاب)</label>
+        <input type="number" formControlName="gradeCount" class="form-control">
+      </div>
+    </div>
+    <div class="form-actions" style="margin-top: 1rem;">
+      <button type="submit" class="btn-primary" [disabled]="sectionForm.invalid || isSubmitting">
+        {{ isSubmitting ? 'جاري الحفظ...' : 'حفظ الفصل' }}
+      </button>
+    </div>
+  </form>
+</div>
+
+<div class="glass-card table-container">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>اسم الفصل</th>
+        <th>الصف الدراسي</th>
+        <th>السعة</th>
+        <th>إجراءات</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let section of sections">
+        <td class="font-bold">{{ section.sectionName }}</td>
+        <td>{{ getClassName(section.classId) }}</td>
+        <td>{{ section.gradeCount }}</td>
+        <td>
+          <button (click)="deleteSection(section.id)" class="action-btn delete">🗑️ حذف</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

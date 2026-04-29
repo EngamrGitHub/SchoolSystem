@@ -1,0 +1,32 @@
+<header class="header">
+  <div class="header-left">
+    <a routerLink="/dashboard" class="logo-text" style="text-decoration: none;">Designy</a>
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" [placeholder]="'HEADER.SEARCH' | translate" class="form-control">
+    </div>
+  </div>
+
+  <div class="header-actions">
+    <a routerLink="/dashboard" class="home-btn hover-scale" title="الصفحة الرئيسية">
+      <span class="icon">🏠</span>
+      <span class="mobile-hidden">الرئيسية</span>
+    </a>
+    <button class="icon-btn hover-scale" (click)="toggleLanguage()" title="تغيير اللغة / Change Language">
+      <span class="icon">🌐</span>
+    </button>
+    
+    <div class="user-profile hover-scale">
+      <img src="https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff" alt="Admin User" class="avatar">
+      <div class="user-info mobile-hidden">
+        <span class="name">Admin User</span>
+        <span class="role">{{ 'HEADER.ADMIN_ROLE' | translate }}</span>
+      </div>
+    </div>
+
+    <a routerLink="/login" class="logout-btn hover-scale" title="تسجيل الخروج">
+      <span class="icon">🚪</span>
+      <span class="mobile-hidden">خروج</span>
+    </a>
+  </div>
+</header>

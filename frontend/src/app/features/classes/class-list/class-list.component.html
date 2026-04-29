@@ -1,0 +1,49 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'CLASSES.TITLE' | translate }}</h1>
+    <p class="subtitle">{{ 'CLASSES.SUBTITLE' | translate }}</p>
+  </div>
+  <button class="btn-primary hover-scale" routerLink="/classes/new">
+    <span class="icon">➕</span> {{ 'CLASSES.ADD' | translate }}
+  </button>
+</div>
+
+<div class="glass-card table-container">
+  <div class="table-toolbar">
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="form-control" [placeholder]="'COMMON.SEARCH' | translate">
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>{{ 'STUDENTS.TABLE.ID' | translate }}</th>
+        <th>{{ 'CLASSES.TABLE.NAME' | translate }}</th>
+        <th>{{ 'CLASSES.TABLE.LEVEL' | translate }}</th>
+        <th>{{ 'CLASSES.TABLE.CAPACITY' | translate }}</th>
+        <th>{{ 'CLASSES.TABLE.TEACHER' | translate }}</th>
+        <th>{{ 'COMMON.ACTIONS' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let cls of classes" class="hover-scale-subtle">
+        <td>#{{ cls.id }}</td>
+        <td class="font-medium">{{ cls.className }}</td>
+        <td>{{ cls.stageId }}</td> <!-- In a real app we'd map stageId to a name -->
+        <td>{{ cls.capacity || '30' }}</td>
+        <td>{{ cls.classTeacherName || 'N/A' }}</td>
+        <td class="actions-cell">
+          <button class="action-btn edit" [routerLink]="['/classes/edit', cls.id]" title="Edit">✏️</button>
+          <button class="action-btn delete" (click)="deleteClass(cls.id)" title="Delete">🗑️</button>
+        </td>
+      </tr>
+      <tr *ngIf="classes.length === 0">
+        <td colspan="6" class="text-center py-4 text-muted">
+          {{ 'REPORTS.NO_DATA' | translate }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

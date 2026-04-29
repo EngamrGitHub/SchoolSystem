@@ -1,0 +1,159 @@
+<div class="page-header">
+  <div>
+    <h1>لجان الامتحانات</h1>
+    <p class="subtitle">إدارة لجان الامتحانات وتوزيع الطلاب</p>
+  </div>
+  <button (click)="downloadAllCommitteesPdf()" class="btn-primary">
+    طباعة كشوف اللجان (PDF)
+  </button>
+</div>
+
+<div class="glass-card form-container" style="margin-bottom: 2rem;">
+  <h3>إضافة لجنة جديدة</h3>
+  <form [formGroup]="committeeForm" (ngSubmit)="addCommittee()">
+    <div class="form-grid-3">
+      <div class="form-group">
+        <label>اسم اللجنة</label>
+        <input type="text" formControlName="name" class="form-control">
+      </div>
+      <div class="form-group">
+        <label>رقم الغرفة</label>
+        <input type="text" formControlName="roomNumber" class="form-control">
+      </div>
+      <div class="form-group">
+        <label>السعة (طلاب)</label>
+        <input type="number" formControlName="capacity" class="form-control">
+      </div>
+    </div>
+    <div class="form-grid-2" style="margin-top: 1rem;">
+      <div class="form-group">
+        <label>المراقب الأول</label>
+        <select formControlName="supervisorId" class="form-control">
+          <option value="">-- اختر معلم --</option>
+          <option *ngFor="let teacher of allTeachers" [value]="teacher.id">{{ teacher.fullName }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>المراقب الثاني</label>
+        <select formControlName="supervisor2Id" class="form-control">
+          <option value="">-- اختر معلم --</option>
+          <option *ngFor="let teacher of allTeachers" [value]="teacher.id">{{ teacher.fullName }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn-primary" [disabled]="committeeForm.invalid || isSubmitting">إضافة لجنة</button>
+    </div>
+  </form>
+</div>
+
+<div class="glass-card table-container">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>اللجنة</th>
+        <th>المراقب 1</th>
+        <th>المراقب 2</th>
+        <th>السعة</th>
+        <th>عدد الطلاب</th>
+        <th>أرقام الجلوس</th>
+        <th>الإجراءات</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let committee of committees">
+        <td>{{ committee.name }} (غرفة {{ committee.roomNumber }})</td>
+        <td>{{ committee.supervisorName }}</td>
+        <td>{{ committee.supervisor2Name }}</td>
+        <td>{{ committee.capacity }}</td>
+        <td>{{ committee.studentCount }} / {{ committee.capacity }}</td>
+        <td>{{ committee.seatNumberRange }}</td>
+        <td class="table-actions">
+          <button (click)="openAddStudentModal(committee)" class="btn-secondary btn-sm" title="إضافة طالب">
+            + إضافة طالب
+          </button>
+          <button (click)="downloadCommitteePdf(committee)" class="btn-icon" title="تحميل PDF">
+            📄
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Add Student Modal -->
+<div class="modal-overlay" *ngIf="showAddStudentModal">
+  <div class="glass-card modal-content">
+    <div class="modal-header">
+      <h3>إضافة طالب إلى لجنة: {{ selectedCommittee?.name }}</h3>
+      <button class="close-btn" (click)="closeModal()">×</button>
+    </div>
+    
+    <form [formGroup]="studentAssignmentForm" (ngSubmit)="assignStudent()">
+      <div class="form-group">
+        <label>اختر الطالب</label>
+        <select formControlName="studentId" class="form-control">
+          <option value="">-- اختر طالب --</option>
+          <option *ngFor="let student of allStudents" [value]="student.id">
+            {{ student.name }} ({{ student.nationalId }})
+          </option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label>رقم الجلوس</label>
+        <input type="text" formControlName="seatNumber" class="form-control" placeholder="أدخل رقم الجلوس">
+      </div>
+      
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" (click)="closeModal()">إلغاء</button>
+        <button type="submit" class="btn-primary" [disabled]="studentAssignmentForm.invalid || isSubmitting">
+          {{ isSubmitting ? 'جاري الحفظ...' : 'حفظ' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  .table-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+  }
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+  }
+  .modal-content {
+    width: 100%;
+    max-width: 500px;
+    padding: 2rem;
+  }
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+  .close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-color);
+  }
+</style>

@@ -1,0 +1,218 @@
+<div class="page-header">
+  <div>
+    <h1>إحصائيات المراحل الدراسية</h1>
+    <p class="subtitle">عرض شامل لعدد الطلاب والفصول لكل مرحلة</p>
+  </div>
+</div>
+
+<div class="glass-card table-container">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>المرحلة الدراسية</th>
+        <th>عدد الطلاب</th>
+        <th>عدد الفصول</th>
+        <th>عدد المواد</th>
+        <th>إجراءات</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let stage of stages" class="hover-scale-subtle">
+        <td class="font-bold text-lg">{{ stage.stageName }}</td>
+        <td>
+          <span class="badge students-count">{{ stage.studentCount }} طالب</span>
+        </td>
+        <td>{{ stage.classCount }} فصل</td>
+        <td>{{ stage.subjectCount }} مادة</td>
+        <td>
+          <button class="action-btn" (click)="openDetails(stage)">📊 عرض التفاصيل والدرجات</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Stage Details Modal -->
+<div class="modal-overlay" *ngIf="showDetailsModal">
+  <div class="glass-card modal-content modal-xl">
+    <div class="modal-header">
+      <h2 *ngIf="stageDetails">📊 تفاصيل {{ stageDetails.stageName }}</h2>
+      <h2 *ngIf="!stageDetails">جاري التحميل...</h2>
+      <button class="close-btn" (click)="closeDetails()">×</button>
+    </div>
+
+    <div *ngIf="isLoading" class="loading-spinner">
+      <div class="spinner"></div>
+      <p>جاري تحميل البيانات...</p>
+    </div>
+
+    <div *ngIf="stageDetails && !isLoading">
+      <!-- Summary Cards -->
+      <div class="stats-row">
+        <div class="stat-card stat-total">
+          <div class="stat-value">{{ stageDetails.totalStudents }}</div>
+          <div class="stat-label">إجمالي الطلاب</div>
+        </div>
+        <div class="stat-card stat-pass">
+          <div class="stat-value">{{ stageDetails.passCount }}</div>
+          <div class="stat-label">ناجح</div>
+        </div>
+        <div class="stat-card stat-fail">
+          <div class="stat-value">{{ stageDetails.failCount }}</div>
+          <div class="stat-label">راسب</div>
+        </div>
+        <div class="stat-card stat-avg">
+          <div class="stat-value">{{ stageDetails.overallAverage }}%</div>
+          <div class="stat-label">المتوسط العام</div>
+        </div>
+      </div>
+
+      <!-- Subjects List -->
+      <div class="section-header">
+        <h3>📚 المواد الدراسية</h3>
+      </div>
+      <div class="subjects-chips">
+        <span class="chip" *ngFor="let sub of stageDetails.subjects">{{ sub.subjectName }}</span>
+        <span *ngIf="stageDetails.subjects.length === 0" class="text-muted">لا توجد مواد</span>
+      </div>
+
+      <!-- Classes List -->
+      <div class="section-header">
+        <h3>🏫 الفصول الدراسية</h3>
+      </div>
+      <div class="classes-chips">
+        <span class="chip chip-class" *ngFor="let cls of stageDetails.classes">
+          {{ cls.className }}
+          <small *ngIf="cls.sections.length > 0"> ({{ cls.sections.length }} شعبة)</small>
+        </span>
+        <span *ngIf="stageDetails.classes.length === 0" class="text-muted">لا توجد فصول</span>
+      </div>
+
+      <!-- Students Table -->
+      <div class="section-header">
+        <h3>👨‍🎓 الطلاب والدرجات</h3>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table students-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>اسم الطالب</th>
+              <th>الفصل</th>
+              <th>الشعبة</th>
+              <th>المتوسط</th>
+              <th>الحالة</th>
+              <th>الدرجات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngFor="let student of stageDetails.students; let i = index">
+              <tr [class.row-expanded]="selectedStudentId === student.id">
+                <td>{{ i + 1 }}</td>
+                <td class="font-medium">{{ student.name }}</td>
+                <td>{{ student.className }}</td>
+                <td>{{ student.sectionName }}</td>
+                <td>
+                  <span class="badge" [ngClass]="getAverageClass(student.average)">
+                    {{ student.average }}%
+                  </span>
+                </td>
+                <td>
+                  <span class="badge" [ngClass]="student.average >= 50 ? 'badge-success' : (student.grades.length > 0 ? 'badge-danger' : 'badge-neutral')">
+                    {{ student.grades.length > 0 ? (student.average >= 50 ? 'ناجح' : 'راسب') : 'لا درجات' }}
+                  </span>
+                </td>
+                <td>
+                  <div class="flex-actions">
+                    <button class="expand-btn" (click)="toggleStudentGrades(student.id)" *ngIf="student.grades.length > 0">
+                      {{ selectedStudentId === student.id ? '▲ إخفاء' : '▼ عرض' }}
+                    </button>
+                    <button class="btn-success btn-sm" (click)="openGradeEntry(student)">
+                      ✍️ إضافة درجات
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <!-- Expanded Grades Row -->
+              <tr *ngIf="selectedStudentId === student.id" class="grades-row">
+                <td colspan="7">
+                  <div class="grades-detail">
+                    <table class="grades-inner-table">
+                      <thead>
+                        <tr>
+                          <th>المادة</th>
+                          <th>تحريري</th>
+                          <th>عملي</th>
+                          <th>المجموع</th>
+                          <th>الحالة</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let grade of student.grades">
+                          <td class="font-medium">{{ grade.subjectName }}</td>
+                          <td>{{ grade.writtenScore }}</td>
+                          <td>{{ grade.practicalScore }}</td>
+                          <td class="font-bold">{{ grade.totalScore }}</td>
+                          <td>
+                            <span class="badge" [ngClass]="getStatusClass(grade.status)">
+                              {{ grade.status }}
+                            </span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </td>
+              </tr>
+            </ng-container>
+            <tr *ngIf="stageDetails.students.length === 0">
+              <td colspan="7" class="text-center text-muted" style="padding: 2rem;">لا يوجد طلاب مسجلين في هذه المرحلة</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Grade Entry Modal -->
+<div class="modal-overlay" *ngIf="showGradeModal">
+  <div class="glass-card modal-content">
+    <div class="modal-header">
+      <h3>✍️ رصد درجات: {{ selectedStudent?.name }}</h3>
+      <button class="close-btn" (click)="closeGradeModal()">×</button>
+    </div>
+
+    <form [formGroup]="gradeForm" (ngSubmit)="saveGrades()">
+      <div class="table-scroll" style="max-height: 60vh;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>المادة</th>
+              <th>تحريري</th>
+              <th>عملي</th>
+            </tr>
+          </thead>
+          <tbody formArrayName="grades">
+            <tr *ngFor="let grade of gradesArray.controls; let i = index" [formGroupName]="i">
+              <td style="color: white;">{{ grade.get('subjectName')?.value }}</td>
+              <td>
+                <input type="number" formControlName="writtenScore" class="form-control score-input">
+              </td>
+              <td>
+                <input type="number" formControlName="practicalScore" class="form-control score-input">
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="modal-footer" style="margin-top: 1.5rem; display: flex; justify-content: flex-end; gap: 1rem;">
+        <button type="button" class="btn-secondary" (click)="closeGradeModal()">إلغاء</button>
+        <button type="submit" class="btn-primary" [disabled]="gradeForm.invalid || isSaving">
+          {{ isSaving ? 'جاري الحفظ...' : 'حفظ الدرجات' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

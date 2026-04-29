@@ -1,0 +1,119 @@
+<div class="page-header">
+  <div>
+    <h1>{{ isEditMode ? ('STUDENTS.FORM.EDIT_TITLE' | translate) : ('STUDENTS.FORM.ADD_TITLE' | translate) }}</h1>
+    <p class="subtitle">{{ isEditMode ? ('STUDENTS.FORM.EDIT_SUBTITLE' | translate) : ('STUDENTS.FORM.ADD_SUBTITLE' | translate) }}</p>
+  </div>
+  <button class="icon-btn hover-scale" routerLink="/students" title="Back">
+    <span class="icon">🔙</span>
+  </button>
+</div>
+
+<div class="glass-card form-container">
+  <form [formGroup]="studentForm" (ngSubmit)="onSubmit()" class="student-form">
+    
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="name">{{ 'STUDENTS.FORM.FULL_NAME' | translate }} *</label>
+        <input type="text" id="name" formControlName="name" class="form-control" [placeholder]="'STUDENTS.FORM.PLACEHOLDER_NAME' | translate">
+      </div>
+
+      <div class="form-group">
+        <label for="nationalId">{{ 'STUDENTS.FORM.NATIONAL_ID' | translate }} *</label>
+        <input type="text" id="nationalId" formControlName="nationalId" class="form-control" [placeholder]="'STUDENTS.FORM.PLACEHOLDER_ID' | translate">
+      </div>
+
+      <div class="form-group">
+        <label for="birthDate">{{ 'STUDENTS.FORM.BIRTH_DATE' | translate }} *</label>
+        <input type="date" id="birthDate" formControlName="birthDate" class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="gender">{{ 'STUDENTS.FORM.GENDER' | translate }} *</label>
+        <select id="gender" formControlName="gender" class="form-control">
+          <option value="" disabled selected>{{ 'STUDENTS.FORM.SELECT_GENDER' | translate }}</option>
+          <option value="Male">{{ 'STUDENTS.FORM.GENDER_MALE' | translate }}</option>
+          <option value="Female">{{ 'STUDENTS.FORM.GENDER_FEMALE' | translate }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="nationality">{{ 'STUDENTS.FORM.NATIONALITY' | translate }} *</label>
+        <input type="text" id="nationality" formControlName="nationality" class="form-control" [placeholder]="'STUDENTS.FORM.PLACEHOLDER_NATIONALITY' | translate">
+      </div>
+
+      <div class="form-group">
+        <label for="religion">{{ 'STUDENTS.FORM.RELIGION' | translate }} *</label>
+        <select id="religion" formControlName="religion" class="form-control">
+          <option value="Muslim">{{ 'STUDENTS.FORM.RELIGION_MUSLIM' | translate }}</option>
+          <option value="Christian">{{ 'STUDENTS.FORM.RELIGION_CHRISTIAN' | translate }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">{{ 'STUDENTS.FORM.PHONE' | translate }}</label>
+        <input type="text" id="phone" formControlName="phone" class="form-control" [placeholder]="'STUDENTS.FORM.PLACEHOLDER_PHONE' | translate">
+      </div>
+
+      <div class="form-group">
+        <label for="parentId">{{ 'STUDENTS.FORM.PARENT' | translate }}</label>
+        <select id="parentId" formControlName="parentId" class="form-control">
+          <option [value]="null">{{ 'STUDENTS.FORM.SELECT_PARENT' | translate }}</option>
+          <option *ngFor="let parent of parents" [value]="parent.id">{{ parent.fullName }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="discount">{{ 'STUDENTS.FORM.DISCOUNT' | translate }}</label>
+        <div class="input-group">
+          <input type="number" id="discount" formControlName="discount" class="form-control" placeholder="0">
+          <span class="input-addon">%</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="paymentMethod">{{ 'STUDENTS.FORM.PAYMENT_METHOD' | translate }}</label>
+        <select id="paymentMethod" formControlName="paymentMethod" class="form-control">
+          <option value="Cash">{{ 'STUDENTS.FORM.PAYMENT_CASH' | translate }}</option>
+          <option value="Card">{{ 'STUDENTS.FORM.PAYMENT_CARD' | translate }}</option>
+          <option value="Bank Transfer">{{ 'STUDENTS.FORM.PAYMENT_TRANSFER' | translate }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>{{ 'SIDEBAR.STAGES' | translate }} *</label>
+        <select formControlName="stageId" class="form-control" (change)="onStageChange()">
+          <option [value]="null">اختر المرحلة</option>
+          <option *ngFor="let stage of stages" [value]="stage.id">{{ stage.stageName }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>{{ 'SIDEBAR.CLASSES' | translate }} *</label>
+        <select formControlName="classId" class="form-control" (change)="onClassChange()">
+          <option [value]="null">اختر الصف</option>
+          <option *ngFor="let cls of filteredClasses" [value]="cls.id">{{ cls.className }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>الفصل الدراسي *</label>
+        <select formControlName="sectionId" class="form-control">
+          <option [value]="null">اختر الفصل</option>
+          <option *ngFor="let section of sections" [value]="section.id">{{ section.sectionName }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group full-width">
+      <label for="address">{{ 'STUDENTS.FORM.ADDRESS' | translate }}</label>
+      <textarea id="address" formControlName="address" class="form-control" rows="3" [placeholder]="'STUDENTS.FORM.PLACEHOLDER_ADDRESS' | translate"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-secondary hover-scale" routerLink="/students">{{ 'STUDENTS.FORM.CANCEL' | translate }}</button>
+      <button type="submit" class="btn-primary hover-scale" [disabled]="studentForm.invalid || isSubmitting">
+        {{ isSubmitting ? ('STUDENTS.FORM.SAVING' | translate) : (isEditMode ? ('STUDENTS.FORM.UPDATE' | translate) : ('STUDENTS.FORM.SAVE' | translate)) }}
+      </button>
+    </div>
+  </form>
+</div>

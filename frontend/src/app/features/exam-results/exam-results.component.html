@@ -1,0 +1,39 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'REPORTS.EXAM_RESULTS.TITLE' | translate }}</h1>
+    <p class="subtitle">{{ 'REPORTS.EXAM_RESULTS.SUBTITLE' | translate }}</p>
+  </div>
+  <button class="btn-primary hover-scale" (click)="downloadPdf()" [disabled]="isDownloading">
+    <span class="icon">📥</span> {{ isDownloading ? ('REPORTS.DOWNLOADING' | translate) : ('REPORTS.DOWNLOAD_PDF' | translate) }}
+  </button>
+</div>
+
+<div class="glass-card table-container">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>{{ 'REPORTS.EXAM_RESULTS.SUBJECT' | translate }}</th>
+        <th>{{ 'REPORTS.EXAM_RESULTS.STUDENT' | translate }}</th>
+        <th>{{ 'REPORTS.EXAM_RESULTS.SCORE' | translate }}</th>
+        <th>{{ 'REPORTS.EXAM_RESULTS.STATUS' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let res of results" class="hover-scale-subtle">
+        <td class="font-medium">{{ res.subjectName }}</td>
+        <td>{{ res.studentName }}</td>
+        <td>{{ res.score }}</td>
+        <td>
+          <span class="badge" [class.badge-success]="res.status === 'ناجح'" [class.badge-danger]="res.status === 'راسب'">
+            {{ res.status }}
+          </span>
+        </td>
+      </tr>
+      <tr *ngIf="results.length === 0">
+        <td colspan="4" class="text-center py-4 text-muted">
+          {{ 'REPORTS.NO_DATA' | translate }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

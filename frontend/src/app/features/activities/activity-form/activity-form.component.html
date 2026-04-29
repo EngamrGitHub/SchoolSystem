@@ -1,0 +1,42 @@
+<div class="page-header">
+  <div>
+    <h1>أعمال السنة</h1>
+    <p class="subtitle">إدخال درجات أعمال السنة للطلاب</p>
+  </div>
+</div>
+
+<div class="glass-card form-container">
+  <form [formGroup]="activityForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label>الطالب *</label>
+      <select formControlName="studentId" class="form-control">
+        <option [value]="null">اختر الطالب</option>
+        <option *ngFor="let student of students" [value]="student.id">{{ student.name }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>التعاون والمشاركة (من 100)</label>
+      <input type="number" formControlName="cooperative" class="form-control">
+    </div>
+
+    <div class="form-group">
+      <label>المهام الإدارية والواجبات (من 100)</label>
+      <input type="number" formControlName="adminTasks" class="form-control">
+    </div>
+
+    <div class="form-group">
+      <label>تقييم السلوك</label>
+      <select formControlName="behavior" class="form-control">
+        <option value="Excellent">ممتاز</option>
+        <option value="Very Good">جيد جداً</option>
+        <option value="Good">جيد</option>
+        <option value="Needs Improvement">يحتاج تحسين</option>
+      </select>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary" [disabled]="activityForm.invalid">حفظ الدرجات</button>
+    </div>
+  </form>
+</div>

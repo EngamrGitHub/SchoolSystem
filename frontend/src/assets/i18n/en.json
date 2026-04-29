@@ -1,0 +1,178 @@
+{
+  "LOGIN": {
+    "TITLE": "Designy School",
+    "SUBTITLE": "Welcome back! Please login to your account.",
+    "USERNAME": "Username",
+    "PASSWORD": "Password",
+    "REMEMBER_ME": "Remember me",
+    "FORGOT_PASSWORD": "Forgot password?",
+    "SIGN_IN": "Sign In",
+    "CONTACT_ADMIN": "Don't have an account? Contact Administrator"
+  },
+  "SIDEBAR": {
+    "DASHBOARD": "Dashboard",
+    "STUDENTS": "Students",
+    "TEACHERS": "Teachers",
+    "CLASSES": "Classes",
+    "STAGES": "Academic Stages",
+    "EXAM_COMMITTEES": "Exam Committees",
+    "ACTIVITIES": "Yearly Activities",
+    "REPORTS": "Reports",
+    "SETTINGS": "Settings",
+    "LOGOUT": "Logout"
+  },
+  "REPORTS": {
+    "DOWNLOAD_PDF": "Download PDF",
+    "DOWNLOADING": "Downloading...",
+    "NO_DATA": "No records found.",
+    "EXAM_RESULTS": {
+      "TITLE": "Exam Results Analysis",
+      "SUBTITLE": "Review student performance across subjects",
+      "SUBJECT": "Subject",
+      "STUDENT": "Student Name",
+      "SCORE": "Total Score",
+      "STATUS": "Status"
+    },
+    "SEAT_NUMBERS": {
+      "TITLE": "Seat Numbers Directory",
+      "SUBTITLE": "Student seating assignments for upcoming exams",
+      "GRADE": "Grade Level",
+      "NUMBER": "Seat Number",
+      "COMMITTEE": "Committee / Room"
+    }
+  },
+  "HEADER": {
+    "SEARCH": "Search students, classes...",
+    "ADMIN_ROLE": "Administrator"
+  },
+  "DASHBOARD": {
+    "TITLE": "Dashboard Overview",
+    "SUBTITLE": "Welcome back, here's what's happening today.",
+    "DOWNLOAD_REPORT": "Download Report",
+    "TOTAL_STUDENTS": "Total Students",
+    "TOTAL_TEACHERS": "Total Teachers",
+    "ACTIVE_CLASSES": "Active Classes",
+    "REPORTS_GENERATED": "Reports Generated",
+    "ATTENDANCE_OVERVIEW": "Attendance Overview",
+    "CHART_PLACEHOLDER": "Chart visualization will be implemented here.",
+    "RECENT_ACTIVITY": "Recent Activity"
+  },
+  "STUDENTS": {
+    "TITLE": "Students Management",
+    "SUBTITLE": "Manage all students in the school",
+    "ADD_STUDENT": "Add Student",
+    "SEARCH_PLACEHOLDER": "Search students by name or ID...",
+    "TABLE": {
+      "ID": "Student ID",
+      "NAME": "Full Name",
+      "NATIONAL_ID": "National ID",
+      "PHONE": "Phone",
+      "CLASS": "Class",
+      "PARENT": "Parent",
+      "ACTIONS": "Actions"
+    },
+    "NO_STUDENTS": "No students found.",
+    "SHOWING": "Showing",
+    "ENTRIES": "entries",
+    "FORM": {
+      "ADD_TITLE": "Add New Student",
+      "ADD_SUBTITLE": "Fill in the details to register a new student",
+      "EDIT_TITLE": "Edit Student",
+      "EDIT_SUBTITLE": "Update student details below",
+      "FULL_NAME": "Full Name",
+      "NATIONAL_ID": "National ID (14 digits)",
+      "PHONE": "Contact Phone",
+      "CLASS": "Assigned Class",
+      "SELECT_CLASS": "Select a class",
+      "BIRTH_DATE": "Date of Birth",
+      "GENDER": "Gender",
+      "SELECT_GENDER": "Select gender",
+      "GENDER_MALE": "Male",
+      "GENDER_FEMALE": "Female",
+      "NATIONALITY": "Nationality",
+      "RELIGION": "Religion",
+      "RELIGION_MUSLIM": "Muslim",
+      "RELIGION_CHRISTIAN": "Christian",
+      "PARENT": "Guardian/Parent",
+      "SELECT_PARENT": "Select parent",
+      "ADDRESS": "Address",
+      "DISCOUNT": "Applied Discount (%)",
+      "PAYMENT_METHOD": "Preferred Payment Method",
+      "SELECT_PAYMENT": "Select payment method",
+      "PAYMENT_CASH": "Cash",
+      "PAYMENT_CARD": "Credit/Debit Card",
+      "PAYMENT_TRANSFER": "Bank Transfer",
+      "PLACEHOLDER_NAME": "Enter full name",
+      "PLACEHOLDER_ID": "Enter 14-digit ID",
+      "PLACEHOLDER_NATIONALITY": "Enter nationality",
+      "PLACEHOLDER_PHONE": "Enter phone number",
+      "PLACEHOLDER_ADDRESS": "Enter full residential address",
+      "CANCEL": "Cancel",
+      "SAVE": "Save Student",
+      "UPDATE": "Update Student",
+      "SAVING": "Saving..."
+    }
+  },
+  "TEACHERS": {
+    "TITLE": "Teachers Management",
+    "SUBTITLE": "Manage teaching staff and professional data",
+    "ADD": "Add Teacher",
+    "FORM": {
+      "ADD_TITLE": "Add New Teacher",
+      "EDIT_TITLE": "Edit Teacher Details",
+      "FULL_NAME": "Full Name",
+      "SUBJECT": "Specialization / Subject",
+      "PHONE": "Phone Number",
+      "EMAIL": "Email Address",
+      "DEGREE": "Academic Degree",
+      "HIRE_DATE": "Hire Date"
+    },
+    "TABLE": {
+      "NAME": "Teacher Name",
+      "SUBJECT": "Subject",
+      "PHONE": "Contact Phone",
+      "EMAIL": "Email Address"
+    }
+  },
+  "CLASSES": {
+    "TITLE": "Classes Management",
+    "SUBTITLE": "Organize classrooms and academic levels",
+    "ADD": "Add New Class",
+    "FORM": {
+      "ADD_TITLE": "Add New Class",
+      "EDIT_TITLE": "Edit Class Details"
+    },
+    "TABLE": {
+      "NAME": "Class Name",
+      "LEVEL": "Academic Level",
+      "CAPACITY": "Class Capacity",
+      "TEACHER": "Class Teacher"
+    }
+  },
+  "COMMON": {
+    "SAVE": "Save",
+    "CANCEL": "Cancel",
+    "EDIT": "Edit",
+    "DELETE": "Delete",
+    "ACTIONS": "Actions",
+    "SEARCH": "Search...",
+    "SELECT": "Select...",
+    "BACK": "Back"
+  },
+  "PARENTS": {
+    "TITLE": "Parents Management",
+    "SUBTITLE": "Manage guardian details and communication records",
+    "ADD": "Add Parent",
+    "FORM": {
+      "ADD_TITLE": "Add New Parent",
+      "EDIT_TITLE": "Edit Parent Details"
+    },
+    "TABLE": {
+      "NAME": "Parent Name",
+      "PHONE": "Phone Number",
+      "EMAIL": "Email Address",
+      "JOB": "Job Title",
+      "NATIONAL_ID": "National ID"
+    }
+  }
+}

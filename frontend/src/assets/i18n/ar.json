@@ -1,0 +1,178 @@
+{
+  "LOGIN": {
+    "TITLE": "مدارس ديزايني",
+    "SUBTITLE": "مرحباً بك مجدداً! الرجاء تسجيل الدخول لحسابك.",
+    "USERNAME": "اسم المستخدم",
+    "PASSWORD": "كلمة المرور",
+    "REMEMBER_ME": "تذكرني",
+    "FORGOT_PASSWORD": "نسيت كلمة المرور؟",
+    "SIGN_IN": "تسجيل الدخول",
+    "CONTACT_ADMIN": "ليس لديك حساب؟ تواصل مع الإدارة"
+  },
+  "SIDEBAR": {
+    "DASHBOARD": "لوحة التحكم",
+    "STUDENTS": "الطلاب",
+    "TEACHERS": "المعلمين",
+    "CLASSES": "الفصول",
+    "STAGES": "المراحل الدراسية",
+    "EXAM_COMMITTEES": "لجان الامتحانات",
+    "ACTIVITIES": "أعمال السنة",
+    "REPORTS": "التقارير",
+    "SETTINGS": "الإعدادات",
+    "LOGOUT": "تسجيل الخروج"
+  },
+  "REPORTS": {
+    "DOWNLOAD_PDF": "تحميل PDF",
+    "DOWNLOADING": "جاري التحميل...",
+    "NO_DATA": "لا يوجد سجلات متاحة.",
+    "EXAM_RESULTS": {
+      "TITLE": "تحليل نتائج الامتحانات",
+      "SUBTITLE": "مراجعة أداء الطلاب في جميع المواد الدراسية",
+      "SUBJECT": "المادة",
+      "STUDENT": "اسم الطالب",
+      "SCORE": "المجموع الكلي",
+      "STATUS": "الحالة"
+    },
+    "SEAT_NUMBERS": {
+      "TITLE": "دليل أرقام الجلوس",
+      "SUBTITLE": "توزيع مقاعد الطلاب للامتحانات القادمة",
+      "GRADE": "الصف الدراسي",
+      "NUMBER": "رقم الجلوس",
+      "COMMITTEE": "اللجنة / الغرفة"
+    }
+  },
+  "HEADER": {
+    "SEARCH": "ابحث عن الطلاب، الفصول...",
+    "ADMIN_ROLE": "مدير النظام"
+  },
+  "DASHBOARD": {
+    "TITLE": "لوحة التحكم",
+    "SUBTITLE": "مرحباً بك مجدداً، إليك نظرة على أحداث اليوم.",
+    "DOWNLOAD_REPORT": "تحميل التقرير",
+    "TOTAL_STUDENTS": "إجمالي الطلاب",
+    "TOTAL_TEACHERS": "إجمالي المعلمين",
+    "ACTIVE_CLASSES": "الفصول النشطة",
+    "REPORTS_GENERATED": "التقارير المستخرجة",
+    "ATTENDANCE_OVERVIEW": "نظرة عامة على الحضور",
+    "CHART_PLACEHOLDER": "سيتم تنفيذ الرسم البياني هنا قريباً.",
+    "RECENT_ACTIVITY": "أحدث النشاطات"
+  },
+  "STUDENTS": {
+    "TITLE": "إدارة الطلاب",
+    "SUBTITLE": "إدارة جميع بيانات الطلاب في المدرسة",
+    "ADD_STUDENT": "إضافة طالب",
+    "SEARCH_PLACEHOLDER": "ابحث بالاسم أو رقم الهوية...",
+    "TABLE": {
+      "ID": "كود الطالب",
+      "NAME": "اسم الطالب",
+      "NATIONAL_ID": "الرقم القومي",
+      "PHONE": "رقم الهاتف",
+      "CLASS": "الفصل",
+      "PARENT": "ولي الأمر",
+      "ACTIONS": "إجراءات"
+    },
+    "NO_STUDENTS": "لا يوجد طلاب حالياً.",
+    "SHOWING": "عرض",
+    "ENTRIES": "سجل",
+    "FORM": {
+      "ADD_TITLE": "إضافة طالب جديد",
+      "ADD_SUBTITLE": "يرجى تعبئة البيانات لتسجيل طالب جديد",
+      "EDIT_TITLE": "تعديل بيانات الطالب",
+      "EDIT_SUBTITLE": "قم بتحديث بيانات الطالب أدناه",
+      "FULL_NAME": "الاسم بالكامل",
+      "NATIONAL_ID": "الرقم القومي (14 رقم)",
+      "PHONE": "رقم للتواصل",
+      "CLASS": "الفصل الدراسي",
+      "SELECT_CLASS": "اختر فصلاً",
+      "BIRTH_DATE": "تاريخ الميلاد",
+      "GENDER": "النوع",
+      "SELECT_GENDER": "اختر النوع",
+      "GENDER_MALE": "ذكر",
+      "GENDER_FEMALE": "أنثى",
+      "NATIONALITY": "الجنسية",
+      "RELIGION": "الديانة",
+      "RELIGION_MUSLIM": "مسلم",
+      "RELIGION_CHRISTIAN": "مسيحي",
+      "PARENT": "ولي الأمر",
+      "SELECT_PARENT": "اختر ولي الأمر",
+      "ADDRESS": "العنوان",
+      "DISCOUNT": "الخصم المطبق (%)",
+      "PAYMENT_METHOD": "طريقة الدفع المفضلة",
+      "SELECT_PAYMENT": "اختر طريقة الدفع",
+      "PAYMENT_CASH": "نقداً",
+      "PAYMENT_CARD": "بطاقة بنكية",
+      "PAYMENT_TRANSFER": "تحويل بنكي",
+      "PLACEHOLDER_NAME": "أدخل الاسم الرباعي",
+      "PLACEHOLDER_ID": "أدخل الـ 14 رقم",
+      "PLACEHOLDER_NATIONALITY": "أدخل الجنسية",
+      "PLACEHOLDER_PHONE": "أدخل رقم الهاتف",
+      "PLACEHOLDER_ADDRESS": "أدخل العنوان بالتفصيل",
+      "CANCEL": "إلغاء",
+      "SAVE": "حفظ",
+      "UPDATE": "تحديث",
+      "SAVING": "جاري الحفظ..."
+    }
+  },
+  "TEACHERS": {
+    "TITLE": "إدارة المعلمين",
+    "SUBTITLE": "إدارة طاقم التدريس والبيانات المهنية",
+    "ADD": "إضافة معلم",
+    "FORM": {
+      "ADD_TITLE": "إضافة معلم جديد",
+      "EDIT_TITLE": "تعديل بيانات المعلم",
+      "FULL_NAME": "الاسم بالكامل",
+      "SUBJECT": "التخصص / المادة",
+      "PHONE": "رقم الهاتف",
+      "EMAIL": "البريد الإلكتروني",
+      "DEGREE": "الدرجة العلمية",
+      "HIRE_DATE": "تاريخ التعيين"
+    },
+    "TABLE": {
+      "NAME": "اسم المعلم",
+      "SUBJECT": "المادة",
+      "PHONE": "رقم التواصل",
+      "EMAIL": "البريد الإلكتروني"
+    }
+  },
+  "CLASSES": {
+    "TITLE": "إدارة الفصول",
+    "SUBTITLE": "تنظيم الفصول الدراسية والمستويات",
+    "ADD": "إضافة فصل جديد",
+    "FORM": {
+      "ADD_TITLE": "إضافة فصل جديد",
+      "EDIT_TITLE": "تعديل بيانات الفصل"
+    },
+    "TABLE": {
+      "NAME": "اسم الفصل",
+      "LEVEL": "المرحلة الدراسية",
+      "CAPACITY": "كثافة الفصل",
+      "TEACHER": "رائد الفصل"
+    }
+  },
+  "COMMON": {
+    "SAVE": "حفظ",
+    "CANCEL": "إلغاء",
+    "EDIT": "تعديل",
+    "DELETE": "حذف",
+    "ACTIONS": "إجراءات",
+    "SEARCH": "بحث...",
+    "SELECT": "اختر...",
+    "BACK": "رجوع"
+  },
+  "PARENTS": {
+    "TITLE": "إدارة أولياء الأمور",
+    "SUBTITLE": "إدارة بيانات أولياء الأمور وسجلات التواصل",
+    "ADD": "إضافة ولي أمر",
+    "FORM": {
+      "ADD_TITLE": "إضافة ولي أمر جديد",
+      "EDIT_TITLE": "تعديل بيانات ولي الأمر"
+    },
+    "TABLE": {
+      "NAME": "اسم ولي الأمر",
+      "PHONE": "رقم الهاتف",
+      "EMAIL": "البريد الإلكتروني",
+      "JOB": "الوظيفة",
+      "NATIONAL_ID": "الرقم القومي"
+    }
+  }
+}

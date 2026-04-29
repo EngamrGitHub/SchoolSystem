@@ -1,0 +1,54 @@
+<div class="page-header">
+  <div>
+    <h1>إدارة الأعوام الدراسية</h1>
+    <p class="subtitle">إضافة وتنظيم الفترات الدراسية</p>
+  </div>
+</div>
+
+<div class="glass-card form-container" style="margin-bottom: 2rem;">
+  <h3>إضافة عام دراسي جديد</h3>
+  <form [formGroup]="yearForm" (ngSubmit)="addYear()" class="inline-form">
+    <div class="form-grid-3">
+      <div class="form-group">
+        <label>المسمى (مثال: 2023/2024)</label>
+        <input type="text" formControlName="yearLabel" class="form-control">
+      </div>
+      <div class="form-group">
+        <label>تاريخ البدء</label>
+        <input type="date" formControlName="startDate" class="form-control">
+      </div>
+      <div class="form-group">
+        <label>تاريخ الانتهاء</label>
+        <input type="date" formControlName="endDate" class="form-control">
+      </div>
+    </div>
+    <div class="form-actions" style="margin-top: 1rem;">
+      <button type="submit" class="btn-primary" [disabled]="yearForm.invalid || isSubmitting">
+        {{ isSubmitting ? 'جاري الحفظ...' : 'حفظ العام الدراسي' }}
+      </button>
+    </div>
+  </form>
+</div>
+
+<div class="glass-card table-container">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>المسمى</th>
+        <th>تاريخ البدء</th>
+        <th>تاريخ الانتهاء</th>
+        <th>إجراءات</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let year of years">
+        <td class="font-bold">{{ year.yearLabel }}</td>
+        <td>{{ year.startDate | date:'yyyy-MM-dd' }}</td>
+        <td>{{ year.endDate | date:'yyyy-MM-dd' }}</td>
+        <td>
+          <button (click)="deleteYear(year.id)" class="action-btn delete">🗑️ حذف</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

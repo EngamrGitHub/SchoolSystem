@@ -1,0 +1,9 @@
+namespace SchoolSystem.Core.Entities;
+
+public class School
+{
+    public int Id { get; set; }
+    public string SchoolName { get; set; } = string.Empty;
+    public string Address { get; set; } = string.Empty;
+    public string Phone { get; set; } = string.Empty;
+}

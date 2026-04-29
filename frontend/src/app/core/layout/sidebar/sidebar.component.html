@@ -1,0 +1,64 @@
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo-circle gradient-bg">DS</div>
+    <h2>Designy</h2>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-item hover-scale">
+      <span class="icon">📊</span>
+      <span>{{ 'SIDEBAR.DASHBOARD' | translate }}</span>
+    </a>
+    <a routerLink="/students" routerLinkActive="active" class="nav-item hover-scale">
+      <span class="icon">👨‍🎓</span>
+      <span>{{ 'SIDEBAR.STUDENTS' | translate }}</span>
+    </a>
+    <a routerLink="/parents" routerLinkActive="active" class="nav-item hover-scale">
+      <span class="icon">👪</span>
+      <span>{{ 'PARENTS.TITLE' | translate }}</span>
+    </a>
+    <a routerLink="/stages" routerLinkActive="active" class="nav-item hover-scale">
+      <span class="icon">📈</span>
+      <span>{{ 'SIDEBAR.STAGES' | translate }}</span>
+    </a>
+    <a routerLink="/reports/committees" routerLinkActive="active" class="nav-item hover-scale">
+      <span class="icon">📝</span>
+      <span>{{ 'SIDEBAR.EXAM_COMMITTEES' | translate }}</span>
+    </a>
+    <a routerLink="/activities/new" routerLinkActive="active" class="nav-item hover-scale">
+      <span class="icon">🏆</span>
+      <span>{{ 'SIDEBAR.ACTIVITIES' | translate }}</span>
+    </a>
+    <a routerLink="/teachers" routerLinkActive="active" class="nav-item hover-scale">
+      <span class="icon">👨‍🏫</span>
+      <span>{{ 'SIDEBAR.TEACHERS' | translate }}</span>
+    </a>
+    <a routerLink="/classes" routerLinkActive="active" class="nav-item hover-scale">
+      <span class="icon">🏫</span>
+      <span>{{ 'SIDEBAR.CLASSES' | translate }}</span>
+    </a>
+    <a routerLink="/reports" routerLinkActive="active" class="nav-item hover-scale">
+      <span class="icon">📄</span>
+      <span>{{ 'SIDEBAR.REPORTS' | translate }}</span>
+    </a>
+    <a routerLink="/academic-years" routerLinkActive="active" class="nav-item hover-scale">
+      <span class="icon">📅</span>
+      <span>العام الدراسي</span>
+    </a>
+    <a routerLink="/sections" routerLinkActive="active" class="nav-item hover-scale">
+      <span class="icon">🏛️</span>
+      <span>الفصول (القاعات)</span>
+    </a>
+    <a routerLink="/settings" routerLinkActive="active" class="nav-item hover-scale">
+      <span class="icon">⚙️</span>
+      <span>{{ 'SIDEBAR.SETTINGS' | translate }}</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a routerLink="/login" class="nav-item logout">
+      <span class="icon">🚪</span>
+      <span>{{ 'SIDEBAR.LOGOUT' | translate }}</span>
+    </a>
+  </div>
+</aside>
